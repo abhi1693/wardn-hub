@@ -44,6 +44,7 @@ jobs:
   frontend:
     uses: abhi1693/actions/.github/workflows/node-ci.yml@v1
     with:
+      enable-cache: true
       checks: '["generate", "lint", "test", "build"]'
       scripts: '{"generate": "ci:frontend-generate", "lint": "web:lint", "test": "test:dependency-security", "build": "web:build"}'
       timeout-minutes: 10
@@ -57,6 +58,7 @@ jobs:
     name: Native runtime images
     uses: abhi1693/actions/.github/workflows/container-images.yml@v1
     with:
+      enable-cache: true
       manifest: .github/images.json
       version-file: hub/backend/pyproject.toml
       publish: false
