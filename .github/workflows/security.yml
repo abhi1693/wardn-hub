@@ -11,6 +11,7 @@ jobs:
   security:
     uses: abhi1693/actions/.github/workflows/security.yml@v1
     with:
+      enable-cache: true
       runs-on: ubuntu-latest
       node-version: '26'
       workflow-lint: false
